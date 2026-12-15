@@ -12,10 +12,12 @@ Tools for checking bounding-box annotations on an image dataset: validate boxes,
 
 ## Run
 ```
-pip install pillow pytest
+pip install -r requirements-dev.txt
 PYTHONPATH=src python3 -m bboxqa.cli demo --out out --n 12
-PYTHONPATH=src python3 -m pytest -q
+pytest
 ```
+The demo writes the synthetic images, YOLO labels and review overlays to `out/`.
+Tests and a GitHub Actions CI run on every push.
 
 ## Why these checks
 Box disagreements usually come from three causes: one annotator missed an object, boxes are loosely drawn (low IoU), or the class differs on the same object. The report separates the three so guideline fixes can target the right one.
